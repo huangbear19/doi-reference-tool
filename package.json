@@ -1,0 +1,14 @@
+{
+  "name": "doi-reference-tool",
+  "version": "1.0.0",
+  "description": "Local web app for formatting DOI references by journal CSL styles.",
+  "type": "module",
+  "scripts": {
+    "build:pages": "node scripts/build-pages.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

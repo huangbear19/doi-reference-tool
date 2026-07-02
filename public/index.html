@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DOI Reference Formatter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div id="fileModeNotice" class="notice" hidden>
+        目前使用檔案模式開啟。Reference 產生會連到本地服務：
+        <a href="http://127.0.0.1:5173">http://127.0.0.1:5173</a>
+      </div>
+
+      <section class="workspace">
+        <div class="panel input-panel">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">DOI Reference Tool</p>
+              <h1>投稿期刊 reference 格式轉換</h1>
+            </div>
+            <button class="secondary-action" id="clearButton" type="button">
+              清空輸入
+            </button>
+          </header>
+
+          <label class="field">
+            <span>DOI 輸入</span>
+            <textarea id="doiInput" spellcheck="false" placeholder="可貼上多筆 DOI、DOI URL，或含 Markdown 連結的清單：&#10;1. [10.1186/1757-7241-21-1](https://doi.org/10.1186/1757-7241-21-1)&#10;2. [10.1186/s13017-023-00487-7](https://doi.org/10.1186/s13017-023-00487-7)"></textarea>
+          </label>
+
+          <div class="row-actions">
+            <button id="sampleButton" type="button">填入 DOI 範例</button>
+            <span id="doiCount" class="muted">0 筆 DOI</span>
+          </div>
+
+          <label class="field">
+            <span>投稿期刊或 CSL style</span>
+            <select id="styleSelect">
+              <option value="springer-vancouver">Vancouver</option>
+              <option value="american-medical-association">American Medical Association (AMA)</option>
+              <option value="apa">APA 7th edition</option>
+              <option value="national-library-of-medicine">National Library of Medicine (NLM)</option>
+              <option value="the-lancet">The Lancet</option>
+              <option value="american-medical-association">JAMA / AMA</option>
+              <option value="new-england-journal-of-medicine">New England Journal of Medicine</option>
+              <option value="bmj">BMJ</option>
+              <option value="nature">Nature</option>
+              <option value="elsevier-vancouver">Elsevier Vancouver</option>
+              <option value="springer-vancouver">Springer Vancouver</option>
+            </select>
+          </label>
+
+          <label class="field compact-field">
+            <span>搜尋更多期刊 style</span>
+            <input id="styleSearchInput" type="search" placeholder="輸入期刊名後會更新下拉選單，例如 trauma, lancet, jama" autocomplete="off" />
+          </label>
+
+          <label class="field compact-field">
+            <span>期刊 reference 格式建議</span>
+            <textarea id="guidanceInput" class="guidance-input" spellcheck="false" placeholder="可貼上投稿規範中的 reference 說明或範例，例如：References should follow Vancouver style and journal titles should be abbreviated according to NLM."></textarea>
+          </label>
+
+          <div class="row-actions">
+            <button id="applyGuidanceButton" type="button">依建議套用 style</button>
+            <span id="guidanceMatch" class="muted">尚未輸入格式建議</span>
+          </div>
+
+          <div class="settings-grid">
+            <label class="field">
+              <span>已選 style</span>
+              <input id="styleIdInput" type="text" value="springer-vancouver" readonly />
+            </label>
+            <label class="field">
+              <span>Locale</span>
+              <select id="localeInput">
+                <option value="en-US">en-US</option>
+                <option value="zh-TW">zh-TW</option>
+                <option value="ja-JP">ja-JP</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="formatButton" class="primary-action" type="button">產生 Reference</button>
+        </div>
+
+        <div class="panel output-panel">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">Output</p>
+              <h2>格式化結果</h2>
+            </div>
+            <div class="toolbar">
+              <button id="copyButton" type="button">複製結果</button>
+              <button id="downloadTxtButton" type="button">下載 TXT</button>
+              <button id="downloadCsvButton" type="button">下載 CSV</button>
+            </div>
+          </header>
+
+          <div id="styleUsed" class="style-used">目前 style：Vancouver</div>
+          <div id="statusLine" class="status-line">輸入 DOI 後即可開始。</div>
+          <ol id="referenceList" class="reference-list"></ol>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
